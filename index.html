@@ -2,7 +2,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Портфолио AI-навыков | Иванов Андрей</title>
+    <meta name="description" content="Портфолио AI-навыков Истомина Ивана Анатольевича">
+    <!-- Иконка для вкладки браузера (эмодзи) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+    
+    <title>Портфолио AI-навыков | Истомина Ивана Анатольевича</title>
+    
     <style>
         /* Базовые настройки и профессиональная цветовая схема */
         :root {
@@ -32,7 +37,7 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             width: 100%;
         }
 
@@ -51,6 +56,7 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
             text-fill-color: transparent;
+            letter-spacing: -0.5px;
         }
 
         .subtitle {
@@ -63,7 +69,7 @@
         /* Сетка для карточек навыков */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 25px;
         }
 
@@ -74,6 +80,8 @@
             padding: 30px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            display: flex;
+            flex-direction: column;
         }
 
         .skill-card:hover {
@@ -84,12 +92,14 @@
 
         /* 3. Четкая визуальная иерархия */
         h2 {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             color: var(--accent-color);
             margin-bottom: 20px;
             display: flex;
             align-items: center;
             gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
         }
 
         ul {
@@ -102,6 +112,7 @@
             padding-left: 20px;
             margin-bottom: 12px;
             color: var(--text-main);
+            font-size: 0.95rem;
         }
 
         li::before {
@@ -118,7 +129,7 @@
             border-left: 4px solid var(--accent-color);
             padding: 15px 20px;
             border-radius: 0 8px 8px 0;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: #cbd5e1;
             margin-top: auto; /* Прижимает блок кейса к низу карточки */
         }
@@ -129,12 +140,16 @@
 
         /* 5. Сетка инструментов в виде тегов */
         .tools-section {
-            margin-top: 50px;
+            margin-top: 60px;
             text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            border: 1px dashed rgba(255, 255, 255, 0.1);
         }
 
         .tools-title {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: var(--text-muted);
             margin-bottom: 20px;
             text-transform: uppercase;
@@ -154,7 +169,7 @@
             color: var(--accent-color);
             padding: 8px 18px;
             border-radius: 50px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
             transition: all 0.3s ease;
         }
@@ -167,7 +182,7 @@
         }
 
         /* 6. Адаптивный дизайн для мобильных устройств */
-        @media (max-width: 768px) {
+        @media (max-width: 600px) {
             body {
                 padding: 20px 15px;
             }
@@ -178,10 +193,6 @@
 
             .subtitle {
                 font-size: 1.1rem;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr; /* В одну колонку на телефонах */
             }
 
             .skill-card {
@@ -196,64 +207,66 @@
         <!-- Заголовок -->
         <header>
             <h1>ПОРТФОЛИО AI-навыков</h1>
-            <p class="subtitle">Иванов Андрей Юрьевич</p>
+            <p class="subtitle">Истомина Ивана Анатольевича</p>
         </header>
 
-        <!-- Сетка навыков -->
-        <div class="skills-grid">
-            
-            <!-- Блок 1.1 -->
-            <div class="skill-card">
-                <h2>1.1. Работа с нейросетями</h2>
-                <ul>
-                    <li>Различаю ИИ, нейросети, ChatGPT, умею объяснять разницу простым языком.</li>
-                    <li>Экономлю время на поиске информации: чат-боты вместо Google.</li>
-                    <li>Применяю нейросети для личной эффективности: составление диет, подбор тренировки, обучение языкам.</li>
-                </ul>
-                <div class="case-example">
-                    <strong>Пример:</strong> Оптимизировал рутинные задачи в отделе закупок, автоматизировав подбор поставщиков с помощью ChatGPT.
-                </div>
+        <!-- Основной контент -->
+        <main>
+            <div class="skills-grid">
+                
+                <!-- Блок 1.1 -->
+                <article class="skill-card">
+                    <h2>1.1. Работа с нейросетями</h2>
+                    <ul>
+                        <li>Различаю ИИ, нейросети, ChatGPT, умею объяснять разницу простым языком.</li>
+                        <li>Экономлю время на поиске информации: чат-боты вместо Google.</li>
+                        <li>Применяю нейросети для личной эффективности: составление диет, подбор тренировки, обучение языкам.</li>
+                    </ul>
+                    <div class="case-example">
+                        <strong>Пример:</strong> Оптимизировал рутинные задачи в отделе закупок, автоматизировав подбор поставщиков с помощью ChatGPT.
+                    </div>
+                </article>
+
+                <!-- Блок 1.2 -->
+                <article class="skill-card">
+                    <h2>1.2. Промт-инжиниринг</h2>
+                    <ul>
+                        <li>Владею всеми техниками: последовательные, ролевые, диалоговые промты, кастомизация под задачу.</li>
+                        <li>Использую фреймворки для генерации сложных бизнес-текстов и аналитики.</li>
+                    </ul>
+                    <div class="case-example">
+                        <strong>Пример:</strong> Разработал промты для генерации управленческих решений в сложных ситуациях — получил сокращение времени на анализ на 70%.
+                    </div>
+                </article>
+
+                <!-- Блок 1.3 -->
+                <article class="skill-card">
+                    <h2>1.3. Работа с текстами</h2>
+                    <ul>
+                        <li>Автоматизация написания регламентов, писем, презентаций, аналитических записок.</li>
+                        <li>Использую нейросети для генерации контент-стратегий, статей, презентаций, КП.</li>
+                    </ul>
+                    <div class="case-example">
+                        <strong>Пример:</strong> С помощью ChatGPT и Midjourney создал более 30 презентаций и статей для отдела маркетинга.
+                    </div>
+                </article>
+
+                <!-- Блок 1.4 -->
+                <article class="skill-card">
+                    <h2>1.4. Аналитика и финансы</h2>
+                    <ul>
+                        <li>Автоматизирую обработку выписок, подготовку финансовых моделей, анализ отчетности.</li>
+                    </ul>
+                    <div class="case-example">
+                        <strong>Результат:</strong> Ускорение рутинных процессов обработки данных и повышение точности отчетов.
+                    </div>
+                </article>
+
             </div>
+        </main>
 
-            <!-- Блок 1.2 -->
-            <div class="skill-card">
-                <h2>1.2. Промт-инжиниринг</h2>
-                <ul>
-                    <li>Владею всеми техниками: последовательные, ролевые, диалоговые промты, кастомизация под задачу.</li>
-                    <li>Использую фреймворки для генерации сложных бизнес-текстов и аналитики.</li>
-                </ul>
-                <div class="case-example">
-                    <strong>Пример:</strong> Разработал промты для генерации управленческих решений в сложных ситуациях — получил сокращение времени на анализ на 70%.
-                </div>
-            </div>
-
-            <!-- Блок 1.3 -->
-            <div class="skill-card">
-                <h2>1.3. Тексты и контент</h2>
-                <ul>
-                    <li>Автоматизация написания регламентов, писем, презентаций, аналитических записок.</li>
-                    <li>Использую нейросети для генерации контент-стратегий, статей, презентаций, КП.</li>
-                </ul>
-                <div class="case-example">
-                    <strong>Пример:</strong> С помощью ChatGPT и Midjourney создал более 30 презентаций и статей для отдела маркетинга.
-                </div>
-            </div>
-
-            <!-- Блок 1.4 -->
-            <div class="skill-card">
-                <h2>1.4. Аналитика и финансы</h2>
-                <ul>
-                    <li>Автоматизирую обработку выписок, подготовку финансовых моделей, анализ отчетности.</li>
-                </ul>
-                <div class="case-example">
-                    <strong>Результат:</strong> Значительное ускорение рутинных процессов обработки данных и повышение точности отчетов.
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Инструменты (Теги) -->
-        <div class="tools-section">
+        <!-- 5. Сетка инструментов в виде тегов -->
+        <footer class="tools-section">
             <h3 class="tools-title">Инструменты</h3>
             <div class="tags-container">
                 <span class="tag">ChatGPT</span>
@@ -262,7 +275,7 @@
                 <span class="tag">Prompt Engineering</span>
                 <span class="tag">Google Search</span>
             </div>
-        </div>
+        </footer>
 
     </div>
 
