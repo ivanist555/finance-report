@@ -1,28 +1,270 @@
 <html lang="ru">
 <head>
-    <!-- Meta, Title, Style -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио AI-навыков | Иванов Андрей</title>
+    <style>
+        /* Базовые настройки и профессиональная цветовая схема */
+        :root {
+            --bg-color: #0f172a;      /* Темный фон */
+            --card-bg: #1e293b;       /* Фон карточек */
+            --text-main: #f8fafc;     /* Основной текст */
+            --text-muted: #94a3b8;    /* Второстепенный текст */
+            --accent-color: #38bdf8;  /* Акцентный голубой */
+            --accent-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+            --case-bg: rgba(56, 189, 248, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* 1. Современный градиентный заголовок с эффектом прозрачности */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Сетка для карточек навыков */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        /* 2. Карточки навыков с анимацией при наведении */
+        .skill-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* 3. Четкая визуальная иерархия */
+        h2 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 20px;
+        }
+
+        li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* 4. Примеры кейсов в выделенных блоках */
+        .case-example {
+            background: var(--case-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            margin-top: auto; /* Прижимает блок кейса к низу карточки */
+        }
+
+        .case-example strong {
+            color: var(--accent-color);
+        }
+
+        /* 5. Сетка инструментов в виде тегов */
+        .tools-section {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .tools-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-color);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+            cursor: default;
+        }
+
+        /* 6. Адаптивный дизайн для мобильных устройств */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr; /* В одну колонку на телефонах */
+            }
+
+            .skill-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>ПОРТФОЛИО AI-навыков</h1>
-        <h2>Иванов Андрей Юрьевич</h2>
-    </header>
-    <main>
-        <!-- Skill Cards -->
-        <section class="skill-card">
-            <h3>1.1. Эффективная работа с нейросетями</h3>
-            <ul>...</ul>
-            <div class="case">Пример: ...</div>
-        </section>
-        <!-- Repeat for 1.2, 1.3, 1.4 -->
-    </main>
-    <footer>
-        <!-- Tool tags -->
-        <div class="tags">
-            <span>ChatGPT</span>
-            <span>Midjourney</span>
-            <span>Google</span>
+
+    <div class="container">
+        <!-- Заголовок -->
+        <header>
+            <h1>ПОРТФОЛИО AI-навыков</h1>
+            <p class="subtitle">Иванов Андрей Юрьевич</p>
+        </header>
+
+        <!-- Сетка навыков -->
+        <div class="skills-grid">
+            
+            <!-- Блок 1.1 -->
+            <div class="skill-card">
+                <h2>1.1. Работа с нейросетями</h2>
+                <ul>
+                    <li>Различаю ИИ, нейросети, ChatGPT, умею объяснять разницу простым языком.</li>
+                    <li>Экономлю время на поиске информации: чат-боты вместо Google.</li>
+                    <li>Применяю нейросети для личной эффективности: составление диет, подбор тренировки, обучение языкам.</li>
+                </ul>
+                <div class="case-example">
+                    <strong>Пример:</strong> Оптимизировал рутинные задачи в отделе закупок, автоматизировав подбор поставщиков с помощью ChatGPT.
+                </div>
+            </div>
+
+            <!-- Блок 1.2 -->
+            <div class="skill-card">
+                <h2>1.2. Промт-инжиниринг</h2>
+                <ul>
+                    <li>Владею всеми техниками: последовательные, ролевые, диалоговые промты, кастомизация под задачу.</li>
+                    <li>Использую фреймворки для генерации сложных бизнес-текстов и аналитики.</li>
+                </ul>
+                <div class="case-example">
+                    <strong>Пример:</strong> Разработал промты для генерации управленческих решений в сложных ситуациях — получил сокращение времени на анализ на 70%.
+                </div>
+            </div>
+
+            <!-- Блок 1.3 -->
+            <div class="skill-card">
+                <h2>1.3. Тексты и контент</h2>
+                <ul>
+                    <li>Автоматизация написания регламентов, писем, презентаций, аналитических записок.</li>
+                    <li>Использую нейросети для генерации контент-стратегий, статей, презентаций, КП.</li>
+                </ul>
+                <div class="case-example">
+                    <strong>Пример:</strong> С помощью ChatGPT и Midjourney создал более 30 презентаций и статей для отдела маркетинга.
+                </div>
+            </div>
+
+            <!-- Блок 1.4 -->
+            <div class="skill-card">
+                <h2>1.4. Аналитика и финансы</h2>
+                <ul>
+                    <li>Автоматизирую обработку выписок, подготовку финансовых моделей, анализ отчетности.</li>
+                </ul>
+                <div class="case-example">
+                    <strong>Результат:</strong> Значительное ускорение рутинных процессов обработки данных и повышение точности отчетов.
+                </div>
+            </div>
+
         </div>
-    </footer>
+
+        <!-- Инструменты (Теги) -->
+        <div class="tools-section">
+            <h3 class="tools-title">Инструменты</h3>
+            <div class="tags-container">
+                <span class="tag">ChatGPT</span>
+                <span class="tag">Midjourney</span>
+                <span class="tag">Нейросети</span>
+                <span class="tag">Prompt Engineering</span>
+                <span class="tag">Google Search</span>
+            </div>
+        </div>
+
+    </div>
+
 </body>
 </html>
